@@ -56,7 +56,11 @@ export function DecisionDiagnosisPanel({
     <div className="mt-3 rounded-md border border-[#DCE2EA] bg-[#F8FAFC] p-3.5 text-xs text-[#334155]">
       <div className="mb-2 flex items-center gap-1.5 font-semibold text-[#1B365D]">
         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Калиброванный разбор ответа</span>
+        <span>
+          {result.model === 'local-heuristic'
+            ? 'Локальный разбор ответа'
+            : 'Калиброванный разбор ответа'}
+        </span>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {category && (
